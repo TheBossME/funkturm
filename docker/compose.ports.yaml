@@ -1,0 +1,27 @@
+# Funkturm on Docker Desktop (Mac, Windows) with published ports. Guide: DOCKER.md
+# First create a file .env next to this one: FUNKTURM_HOST=<address of this computer>
+# The device search does not work here: add your devices by address on the web page.
+services:
+  funkturm:
+    image: ghcr.io/thebossme/funkturm:latest
+    container_name: funkturm
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - funkturm-data:/data
+    environment:
+      RUST_LOG: info
+      FUNKTURM_HOST: ${FUNKTURM_HOST:?set the address of this computer in your home network}
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+volumes:
+  funkturm-data:
+    name: funkturm-data

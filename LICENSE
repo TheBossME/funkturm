@@ -1,0 +1,25 @@
+Funkturm
+Copyright (c) 2026 TheBossMe. All rights reserved.
+
+Funkturm is freeware. You may use it free of charge, for private and
+non-commercial purposes, on as many devices as you like.
+
+You may pass on the unmodified release archives, including this file and
+THIRD-PARTY-LICENSES.txt, free of charge. Selling Funkturm, or bundling it
+with a product or service that is sold, needs written permission from the
+copyright holder.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Funkturm contains open source libraries under their own licenses (MIT,
+Apache-2.0, BSD, ISC, Unicode and others). Their license texts are in
+THIRD-PARTY-LICENSES.txt, which is part of every release archive.
+
+"vTuner" and all device brands named in the documentation are trademarks of
+their owners and are used only to describe compatibility. Funkturm is not
+affiliated with or endorsed by any of them.

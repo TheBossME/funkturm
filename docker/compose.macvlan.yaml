@@ -1,0 +1,45 @@
+# Funkturm with its own address in the home network: for a NAS (Synology, QNAP) or any
+# computer where port 80 is taken. Linux only. Guide: DOCKER.md
+# Set these in Portainer under "Environment variables" or in a file .env next to this one:
+#   FUNKTURM_IP=192.168.1.50         free address, outside the DHCP range of the router
+#   HOME_NET=192.168.1.0/24          your home network
+#   ROUTER=192.168.1.1               your router
+#   NETWORK_CARD=eth0                network card of the computer: ip route | grep default
+#   FUNKTURM_DNS=on                  built-in DNS server for your receiver (leave out: off)
+# Then: docker compose -f compose.macvlan.yaml up -d
+services:
+  funkturm:
+    image: ghcr.io/thebossme/funkturm:latest
+    container_name: funkturm
+    restart: unless-stopped
+    networks:
+      home:
+        ipv4_address: ${FUNKTURM_IP:?set a free address in your home network}
+    volumes:
+      - funkturm-data:/data
+    environment:
+      RUST_LOG: info
+      FUNKTURM_DNS_IP: ${FUNKTURM_DNS:+${FUNKTURM_IP}}
+      FUNKTURM_DNS_UPSTREAM: ${ROUTER}
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+networks:
+  home:
+    driver: macvlan
+    driver_opts:
+      parent: ${NETWORK_CARD:?set the network card, for example eth0}
+    ipam:
+      config:
+        - subnet: ${HOME_NET:?set your home network, for example 192.168.1.0/24}
+          gateway: ${ROUTER:?set the address of your router}
+
+volumes:
+  funkturm-data:
+    name: funkturm-data
