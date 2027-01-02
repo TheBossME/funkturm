@@ -1,0 +1,40 @@
+name: Bug / Fehler
+description: Something doesn't work as described. / Etwas funktioniert nicht wie beschrieben.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / Was ist passiert?
+      description: What did you do, what did you expect, what happened instead? / Was hast du gemacht, was erwartet, was ist stattdessen passiert?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Funkturm version
+      description: "`funkturm --version`"
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform / Plattform
+      placeholder: Raspberry Pi 4, Debian 12, aarch64
+  - type: input
+    id: device
+    attributes:
+      label: Receiver or radio / Receiver oder Radio
+      placeholder: Denon AVR-X2000
+  - type: textarea
+    id: log
+    attributes:
+      label: Log excerpt / Log-Auszug
+      description: "`journalctl -u funkturm --since \"10 min ago\"`"
+      render: text
+  - type: textarea
+    id: config
+    attributes:
+      label: Configuration (optional) / Konfiguration (optional)
+      description: Relevant parts of funkturm.toml. Remove anything private. / Relevante Teile, Privates entfernen.
+      render: toml

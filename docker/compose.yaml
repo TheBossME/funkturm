@@ -1,0 +1,33 @@
+# Funkturm with Docker Compose, for Linux and Raspberry Pi. Guide: DOCKER.md
+#   docker compose up -d      start (web page: http://<address of this computer>/)
+#   docker compose logs -f    show the log
+services:
+  funkturm:
+    image: ghcr.io/thebossme/funkturm:latest
+    container_name: funkturm
+    restart: unless-stopped
+    # The network of the computer itself. Only this way Funkturm can search for devices and
+    # sees which device is asking. Ports 80 (and 53 for the built-in DNS) must be free.
+    network_mode: host
+    volumes:
+      - funkturm-data:/data
+    environment:
+      RUST_LOG: info
+      # Built-in DNS server for your receiver, off while empty. Set both in Portainer under
+      # "Environment variables" or in a file .env next to this one:
+      #   FUNKTURM_DNS_IP=192.168.1.50        address of this computer
+      #   FUNKTURM_DNS_UPSTREAM=192.168.1.1   address of your router
+      FUNKTURM_DNS_IP: ${FUNKTURM_DNS_IP:-}
+      FUNKTURM_DNS_UPSTREAM: ${FUNKTURM_DNS_UPSTREAM:-}
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+volumes:
+  funkturm-data:
+    name: funkturm-data

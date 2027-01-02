@@ -1,0 +1,68 @@
+name: Device report / Gerätebericht
+description: Tell us whether Funkturm works with your receiver or radio. / Sag uns, ob Funkturm mit deinem Gerät funktioniert.
+title: "[Device] <brand> <model>"
+labels: ["device report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Reports of working devices help just as much as problems.
+        Danke! Meldungen über funktionierende Geräte helfen genauso wie Probleme.
+  - type: input
+    id: device
+    attributes:
+      label: Brand and model / Marke und Modell
+      placeholder: Yamaha RX-V671
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware version (if known) / Firmware-Version (falls bekannt)
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result / Ergebnis
+      options:
+        - Everything works / Alles geht
+        - Menus work, some stations don't play / Menüs gehen, manche Sender spielen nicht
+        - Menus partly work / Menüs gehen teilweise
+        - Nothing works / Nichts geht
+    validations:
+      required: true
+  - type: checkboxes
+    id: works
+    attributes:
+      label: What works? / Was geht?
+      options:
+        - label: Main menu / Hauptmenü
+        - label: My Stations / Eigene Sender
+        - label: Countries, genres, languages / Länder, Genres, Sprachen
+        - label: Paging through long lists / Blättern in langen Listen
+        - label: Playing stations / Sender abspielen
+        - label: Saving presets/favorites on the device / Sender als Favorit am Gerät speichern
+  - type: input
+    id: hostname
+    attributes:
+      label: Which vtuner.com host name does the device ask for? / Welchen vtuner.com-Namen fragt das Gerät an?
+      description: Visible in your DNS server's query log (Pi-hole, AdGuard Home). / Steht im Abfrage-Log deines DNS-Servers.
+      placeholder: radioyamaha.vtuner.com
+  - type: input
+    id: version
+    attributes:
+      label: Funkturm version
+      description: "`funkturm --version`"
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log excerpt / Log-Auszug
+      description: |
+        `journalctl -u funkturm --since "10 min ago"`. Lines with "Unbekannte Route" are especially useful.
+        Zeilen mit „Unbekannte Route“ sind besonders hilfreich.
+      render: text
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes / Anmerkungen
